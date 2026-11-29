@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atividade de Fixação</title>
+<style>
+:root{--bg:#f4f6fb;--cd:#fff;--tx:#14181f;--mu:#667085;--ac:#4f46e5;--ac2:#06b6d4;--bd:#e4e7ee;--ok:#12a150;--er:#d92d20;--okb:#e7f7ee;--erb:#fdeceb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--cd:#171b22;--tx:#eef1f6;--mu:#97a1b0;--ac:#818cf8;--ac2:#22d3ee;--bd:#2a313c;--ok:#4ade80;--er:#f87171;--okb:#12301f;--erb:#3a1715;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1116;--cd:#171b22;--tx:#eef1f6;--mu:#97a1b0;--ac:#818cf8;--ac2:#22d3ee;--bd:#2a313c;--ok:#4ade80;--er:#f87171;--okb:#12301f;--erb:#3a1715;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:28px 18px 56px}
+.hero h1{margin:0 0 4px;font-size:1.35rem}.hero p{margin:0;opacity:.92;font-size:.92rem}
+.wrap{max-width:680px;margin:-36px auto 24px;padding:0 14px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 8px 24px rgba(20,24,40,.08)}
+.fade{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+label{display:block;font-size:.85rem;color:var(--mu);margin-top:12px}
+input,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+input:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+.btn{width:100%;font:inherit;font-weight:600;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;margin-top:14px;cursor:pointer}
+.btn.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:13px 14px;margin:9px 0;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--ac)}.opt.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg));font-weight:600}
+.mu{color:var(--mu);font-size:.85rem}.en{background:var(--bg);border-left:4px solid var(--ac);padding:10px 12px;border-radius:8px}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+.big{font-size:2.6rem;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fb{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid var(--bd)}.fb.ok{background:var(--okb);border-color:var(--ok)}.fb.er{background:var(--erb);border-color:var(--er)}
+.tm{float:right;font-weight:700;color:var(--ac)}
+.fb .con{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px dashed var(--ac)}select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);max-width:100%;margin:4px 0}.lacq{font-size:1.1rem;line-height:2.2}.ar{margin:10px 0}
+@media print{.hero,.noprint{display:none}.wrap{margin:0}.card{box-shadow:none}}
+</style></head><body>
+<div class="hero"><h1 id="h1">Atividade de Fixação</h1><p id="h2">Prof. Me. Kesley Nunes</p></div>
+<div class="wrap" id="app"><div class="card">Carregando atividade...</div></div>
+<script>
+var API=(new URLSearchParams(location.hash.slice(1))).get("p")||"";
+var app=document.getElementById("app"),M=null,S={};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function show(){app.innerHTML="";var c=el("div","card fade");for(var i=0;i<arguments.length;i++)c.appendChild(arguments[i]);app.appendChild(c);window.scrollTo(0,0);return c}
+function btn(t,f,c){var b=el("button","btn"+(c?" "+c:""),t);b.onclick=f;return b}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fd(d){return d?d.split("-").reverse().join("/"):""}
+function meta(){document.getElementById("h1").textContent=M.titulo||"Atividade de Fixação";document.getElementById("h2").textContent=[M.disciplina,M.turma,fd(M.data)+" "+M.inicio+" às "+M.fim].filter(Boolean).join(" · ")}
+function load(){
+  if(!API){show(el("h2",0,"Link incompleto"),el("p","mu","Peça ao professor o link correto da atividade."));return}
+  fetch(API).then(function(r){return r.json()}).then(function(m){M=m;
+    if(m.status=="nenhuma")return show(el("h2",0,"Nenhuma atividade no momento"),el("p","mu","Quando o professor liberar, esta página mostrará a atividade."),btn("Atualizar",load,"s"));
+    meta();
+    if(m.status=="antes")return show(el("h2",0,"Ainda não começou"),el("p","mu","A atividade abre às "+m.inicio+"."),btn("Atualizar",load,"s"));
+    if(m.status=="depois")return show(el("h2",0,"Atividade encerrada"),el("p","mu","O prazo desta atividade terminou."));
+    form();
+  }).catch(function(){show(el("h2",0,"Não foi possível carregar"),el("p","mu","Verifique a internet e tente de novo."),btn("Tentar novamente",load))})
+}
+function nb(q){return (q.q.match(/\{\d+\}/g)||[]).length}
+function form(){
+  var c=show(el("h2",0,"Seus dados"));
+  [["Nome completo","nm"],["CPF (somente números)","cp"],["E-mail (para receber sua cópia)","em"]].forEach(function(f){var l=el("label",0,f[0]),i=document.createElement("input");i.id=f[1];if(f[1]=="cp")i.inputMode="numeric";if(f[1]=="em")i.type="email";l.appendChild(i);c.appendChild(l)});
+  var er=el("p","mu");er.style.color="var(--er)";c.appendChild(er);
+  c.appendChild(el("p","mu",M.minq>0?"Cada questão tem "+String(M.minq).replace(".",",")+" min. Ao acabar o tempo, a página avança sozinha e não é possível voltar.":"As questões e alternativas aparecem em ordem diferente para cada aluno. Tentativa única."));
+  c.appendChild(btn("Começar",function(){
+    var nm=document.getElementById("nm").value.trim(),cp=document.getElementById("cp").value.replace(/\D/g,""),em=document.getElementById("em").value.trim();
+    if(nm.length<5||cp.length!=11||!/^\S+@\S+\.\S+$/.test(em)){er.textContent="Preencha nome completo, CPF com 11 números e e-mail válido.";return}
+    S={nm:nm,cp:cp,em:em,k:0,qk:-1,qs:sh(M.questoes.map(function(q,i){var o=null,s=null;
+      if(q.t=="mc")o=sh(q.o.map(function(t,j){return{t:t,i:j}}));
+      if(q.t=="lac"){o=sh(q.b.map(function(t,j){return{t:t,i:j}}));s=[];for(var x=0;x<nb(q);x++)s.push(null)}
+      if(q.t=="ass"){o=sh(q.b.map(function(t,j){return{t:t,i:j}}));s=q.a.map(function(){return null})}
+      return{i:i,t:q.t,en:q.en,q:q.q,a:q.a,o:o,sel:s}}))};
+    quiz();S.iv=setInterval(tick,1000);
+  }))
+}
+function nextq(){if(S.k<S.qs.length-1){S.k++;quiz()}else enviar()}
+function tick(){if(S.done)return;var f=new Date(M.data+"T"+M.fim+":00").getTime(),now=Date.now(),t=document.getElementById("tm");
+  if(now>=f){enviar();return}
+  if(M.minq>0){var r=S.qEnd-now;if(r<=0){nextq();return}var s=Math.ceil(r/1000);if(t)t.textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+  else if(t){var m=Math.floor((f-now)/60000);t.textContent=m>=60?Math.floor(m/60)+"h"+("0"+m%60).slice(-2):m+" min"}}
+function sel(q,j,opts,ph){var s=document.createElement("select"),p=document.createElement("option");p.value="";p.textContent=ph||"escolha";s.appendChild(p);
+  opts.forEach(function(o,k){var x=document.createElement("option");x.value=k;x.textContent=o.t;s.appendChild(x)});
+  s.value=q.sel[j]==null?"":q.sel[j];s.onchange=function(){q.sel[j]=s.value===""?null:+s.value};return s}
+function quiz(){
+  var q=S.qs[S.k],n=S.qs.length,c=show();
+  if(M.minq>0&&S.qk!==S.k){S.qk=S.k;S.qEnd=Date.now()+M.minq*60000}
+  var tm=el("span","tm");tm.id="tm";c.appendChild(tm);c.appendChild(el("div","mu","Questão "+(S.k+1)+" de "+n));
+  var b=el("div","bar"),i=el("i");i.style.width=((S.k+1)/n*100)+"%";b.appendChild(i);c.appendChild(b);
+  if(q.en)c.appendChild(el("p","en",q.en));
+  if(q.t=="lac"){c.appendChild(el("div","mu","Complete as lacunas escolhendo a palavra certa."));var d=el("div","lacq"),j=0;
+    q.q.split(/(\{\d+\})/).forEach(function(p){if(/^\{\d+\}$/.test(p)){d.appendChild(sel(q,j,q.o));j++}else d.appendChild(document.createTextNode(p))});c.appendChild(d)}
+  else c.appendChild(el("h2",0,q.q));
+  if(q.t=="mc")q.o.forEach(function(o,j){var x=el("button","opt"+(q.sel===j?" on":""),String.fromCharCode(65+j)+") "+o.t);x.onclick=function(){q.sel=j;quiz()};c.appendChild(x)});
+  else if(q.t=="vf")[["Verdadeiro",true],["Falso",false]].forEach(function(p){var x=el("button","opt"+(q.sel===p[1]?" on":""),p[0]);x.onclick=function(){q.sel=p[1];quiz()};c.appendChild(x)});
+  else if(q.t=="ass")q.a.forEach(function(t,j){var d=el("div","ar");d.appendChild(el("div",0,(j+1)+". "+t));d.appendChild(sel(q,j,q.o,"associe"));c.appendChild(d)});
+  else if(q.t=="dis"){var t=document.createElement("textarea");t.rows=6;t.value=q.sel||"";t.placeholder="Digite sua resposta";t.oninput=function(){q.sel=t.value};c.appendChild(t)}
+  var r=el("div","row");
+  if(!(M.minq>0)){var a=btn("Anterior",function(){S.k--;quiz()},"s");a.disabled=S.k==0;r.appendChild(a)}
+  if(S.k<n-1)r.appendChild(btn("Próxima",function(){S.k++;quiz()}));
+  else{var e=btn("Enviar respostas",function(){if(e.dataset.c){enviar()}else{e.dataset.c="1";e.textContent="Toque de novo para confirmar";setTimeout(function(){delete e.dataset.c;e.textContent="Enviar respostas"},5000)}});r.appendChild(e)}
+  c.appendChild(r);tick();
+}
+function enviar(){
+  if(S.done)return;S.done=true;clearInterval(S.iv);
+  show(el("h2",0,"Enviando suas respostas..."),el("p","mu","Não feche esta página."));
+  var resp=[];S.qs.forEach(function(q){var v=q.sel;if(q.t=="mc")v=v==null?null:q.o[v].i;else if(q.t=="lac"||q.t=="ass")v=v.map(function(x){return x==null?null:q.o[x].i});resp[q.i]=v});
+  fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({acao:"enviar",id:M.id,nome:S.nm,cpf:S.cp,email:S.em,resp:resp})})
+  .then(function(r){return r.json()}).then(function(r){
+    if(r.erro){S.done=false;S.iv=setInterval(tick,1000);var c=show(el("h2",0,"Não foi possível enviar"),el("p","mu",r.erro));c.appendChild(btn("Voltar às questões",quiz,"s"));return}
+    result(r)
+  }).catch(function(){S.done=false;S.iv=setInterval(tick,1000);var c=show(el("h2",0,"Falha de conexão"),el("p","mu","Suas respostas continuam aqui. Tente enviar novamente."));c.appendChild(btn("Voltar às questões",quiz,"s"))})
+}
+function mine(q){var s=q.sel;if(s==null)return "(em branco)";
+  if(q.t=="mc")return q.o[s].t;if(q.t=="vf")return s?"Verdadeiro":"Falso";if(q.t=="dis")return s;
+  if(q.t=="lac")return s.map(function(x){return x==null?"(em branco)":q.o[x].t}).join(" / ");
+  return q.a.map(function(t,j){return t+" → "+(s[j]==null?"(em branco)":q.o[s[j]].t)}).join("; ")}
+function result(r){
+  var c=show(el("div","mu","Resultado"),el("div","big",r.total?(r.acertos+" / "+r.total):"Enviado"));
+  c.appendChild(el("p",0,r.total?("Nota: "+String(r.nota).replace(".",",")+" (de 0 a 10)"):"Suas respostas foram registradas."));
+  c.appendChild(el("p","mu",(r.email?"Uma cópia foi enviada para o seu e-mail. ":"")+"Abaixo, o conceito de cada questão para você estudar."));
+  var p=btn("Salvar cópia (PDF / imprimir)",function(){window.print()},"s");p.classList.add("noprint");c.appendChild(p);
+  S.qs.forEach(function(q,k){
+    var f=r.fb[q.i],d=el("div","fb "+(f.ok===true?"ok":(f.ok===false?"er":"")));
+    d.appendChild(el("b",0,(k+1)+". "+(q.t=="lac"?q.q.replace(/\{\d+\}/g,"____"):q.q)));
+    d.appendChild(el("div","mu","Sua resposta: "+mine(q)));
+    d.appendChild(el("div",0,(f.ok===true?"Você acertou.":(f.ok===false?"Você errou. ":"A corrigir pelo professor. "))+(f.ok===true?"":(q.t=="dis"?"Resposta esperada: ":"Resposta correta: ")+f.correta)));
+    if(f.exp&&q.t!="dis")d.appendChild(el("div","mu",(f.ok===false?"Por que você errou: ":"Explicação: ")+f.exp));
+    if(f.con){var k2=el("div","con");k2.appendChild(el("b",0,"Conceito para estudar: "));k2.appendChild(document.createTextNode(f.con));d.appendChild(k2)}
+    app.appendChild(d)
+  });
+}
+load();
+</script></body></html>
