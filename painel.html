@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel do Professor</title>
+<style>
+:root{--bg:#f4f6fb;--cd:#fff;--tx:#14181f;--mu:#667085;--ac:#4f46e5;--ac2:#06b6d4;--bd:#e4e7ee;--ok:#12a150;--er:#d92d20;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--cd:#171b22;--tx:#eef1f6;--mu:#97a1b0;--ac:#818cf8;--ac2:#22d3ee;--bd:#2a313c;--ok:#4ade80;--er:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1116;--cd:#171b22;--tx:#eef1f6;--mu:#97a1b0;--ac:#818cf8;--ac2:#22d3ee;--bd:#2a313c;--ok:#4ade80;--er:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:26px 18px 54px}.hero h1{margin:0;font-size:1.3rem}.hero p{margin:4px 0 0;opacity:.92;font-size:.9rem}
+.wrap{max-width:720px;margin:-34px auto 24px;padding:0 14px}
+.tabs{display:flex;gap:6px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:5px;box-shadow:0 8px 24px rgba(20,24,40,.08)}
+.tabs button{flex:1;font:inherit;font-weight:600;padding:10px;border:0;border-radius:10px;background:transparent;color:var(--mu);cursor:pointer}.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:12px 0}
+label{display:block;font-size:.85rem;color:var(--mu);margin-top:12px}
+input,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx)}
+.btn{width:100%;font:inherit;font-weight:600;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;margin-top:14px;cursor:pointer}.btn.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}.btn.d{background:var(--er)}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:520px){.g{grid-template-columns:1fr}}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cnt label{margin-top:4px}input[type=number]{text-align:center}.mu{color:var(--mu);font-size:.85rem}.msg{font-weight:600;margin-top:10px}.ok{color:var(--ok)}.er{color:var(--er)}
+.q{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left}[hidden]{display:none!important}
+</style></head><body>
+<div class="hero"><h1>Painel do Professor</h1><p>Monte o pedido, libere a atividade e acompanhe os resultados</p></div>
+<div class="wrap">
+<div class="tabs"><button id="t1" class="on">Atividade</button><button id="t2">Resultados</button><button id="t3">Configuração</button></div>
+
+<section id="v1">
+<div class="card"><b>1. Montar o pedido para o Claude</b>
+<p class="mu">Escolha o conteúdo e quantas questões quer de cada modelo. Depois copie o pedido e cole no Claude.</p>
+<label>Disciplina<input id="pd" placeholder="Ex.: Direito Tributário II"></label>
+<label>Conteúdo<input id="pc" placeholder="Ex.: Imunidades tributárias"></label>
+<label>Nível<input id="pn" value="intermediário"></label>
+<div class="cnt">
+<label>Múltipla escolha<input id="n_mc" type="number" min="0" value="0"></label>
+<label>Caso concreto (múltipla escolha)<input id="n_caso" type="number" min="0" value="0"></label>
+<label>Verdadeiro ou falso<input id="n_vf" type="number" min="0" value="0"></label>
+<label>Completar lacunas<input id="n_lac" type="number" min="0" value="0"></label>
+<label>Associação de colunas<input id="n_ass" type="number" min="0" value="0"></label>
+<label>Dissertativas (subjetivas)<input id="n_dis" type="number" min="0" value="0"></label></div>
+<button class="btn s" id="gp">Gerar pedido</button>
+<textarea id="pt" rows="6" hidden readonly style="margin-top:10px"></textarea>
+<button class="btn" id="cpd" hidden>Copiar pedido</button><div id="m0" class="msg"></div></div>
+
+<div class="card"><b>2. Liberar a atividade</b>
+<label>Turma<input id="tu" placeholder="Ex.: Direito 3º período A"></label>
+<div class="g"><label>Data<input id="dt" type="date"></label><label>Início<input id="hi" type="time"></label><label>Término<input id="hf" type="time"></label></div>
+<label>Minutos por questão (0 = sem limite por questão)<input id="mq" type="number" min="0" step="0.5" value="0"></label>
+<label>Pacote de questões que o Claude devolveu (cole aqui)<textarea id="pk" rows="7" placeholder='{"titulo":"...","questoes":[...]}'></textarea></label>
+<button class="btn s" id="pv">Pré-visualizar</button><div id="pr"></div>
+<button class="btn" id="lb" hidden>Liberar para os alunos</button><div id="m1" class="msg"></div></div>
+<div class="card"><b>Atividade em andamento</b><p class="mu">Encerra imediatamente e bloqueia novos envios.</p><button class="btn d" id="en">Encerrar atividade</button><div id="m1b" class="msg"></div></div></section>
+
+<section id="v2" hidden><div class="card"><b>Resultados da atividade atual</b><button class="btn s" id="at">Atualizar</button><div id="rs"></div>
+<button class="btn" id="rm">Enviar resumo (PDF) para o meu e-mail</button><div id="m2" class="msg"></div></div></section>
+
+<section id="v3" hidden><div class="card"><b>Configuração (uma vez só)</b>
+<label>Endereço do script da planilha (termina em /exec)<input id="api"></label>
+<label>Sua senha do painel (a mesma que está no script)<input id="sn" type="password"></label>
+<label>Endereço publicado da página dos alunos<input id="al" placeholder="https://seunome.github.io/atividade/"></label>
+<button class="btn" id="sv">Salvar e gerar link dos alunos</button><div id="m3" class="msg"></div>
+<p class="mu" id="lkt" hidden>Link fixo dos alunos (não muda nunca):</p><p id="lk" style="word-break:break-all;font-size:.85rem"></p>
+<button class="btn s" id="cp" hidden>Copiar link</button><div id="qr" style="margin:14px 0"></div></div></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},C={},PK=null;
+try{C=JSON.parse(localStorage.getItem("pn")||"{}")}catch(e){}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function tab(n){[1,2,3].forEach(function(i){$("v"+i).hidden=i!=n;$("t"+i).className=i==n?"on":""})}
+[1,2,3].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
+function api(b){if(!C.api)return Promise.reject("Configure primeiro o endereço do script (aba Configuração).");b.senha=C.sn;
+ return fetch(C.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(r){if(r.erro)throw r.erro;return r})}
+function msg(id,t,ok){var m=$(id);m.textContent=t;m.className="msg "+(ok?"ok":"er")}
+(function(){var n=new Date();$("dt").value=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);
+ $("api").value=C.api||"";$("sn").value=C.sn||"";$("al").value=C.al||"";if(C.api&&C.al)link();if(!C.api)tab(3)})();
+function link(){var u=C.al.split("#")[0]+"#p="+encodeURIComponent(C.api);$("lk").textContent=u;$("lkt").hidden=false;$("cp").hidden=false;
+ $("cp").onclick=function(){navigator.clipboard.writeText(u).then(function(){$("cp").textContent="Copiado!"})};
+ var q=$("qr");q.innerHTML="";if(typeof QRCode!="undefined")new QRCode(q,{text:u,width:240,height:240,colorDark:"#000",colorLight:"#fff"})}
+$("sv").onclick=function(){C={api:$("api").value.trim(),sn:$("sn").value,al:$("al").value.trim()};
+ if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(C.api)||!C.sn||!/^https:\/\//.test(C.al)){msg("m3","Preencha os três campos corretamente (endereços começam com https://).");return}
+ try{localStorage.setItem("pn",JSON.stringify(C))}catch(e){}link();msg("m3","Salvo. Use o link abaixo com os alunos.",1)};
+var MOD=[["mc","questões de múltipla escolha"],["caso","casos concretos (use t mc, com o caso no campo en)"],["vf","questões de verdadeiro ou falso"],["lac","questões de completar lacunas"],["ass","questões de associação de colunas"],["dis","questões dissertativas"]];
+$("gp").onclick=function(){var d=$("pd").value.trim(),c=$("pc").value.trim(),l=[],tot=0;
+ MOD.forEach(function(m){var n=parseInt($("n_"+m[0]).value)||0;if(n>0){l.push("- "+n+" "+m[1]);tot+=n}});
+ if(!d||!c||!tot){msg("m0","Informe disciplina, conteúdo e pelo menos uma questão.");return}
+ var t="Crie uma atividade de fixação com "+tot+" questões para alunos de Direito.\nDisciplina: "+d+"\nConteúdo: "+c+"\nNível: "+($("pn").value||"intermediário")+"\nQuantidades:\n"+l.join("\n")+
+ "\n\nResponda SOMENTE com um bloco de código JSON, sem texto fora dele, neste formato:\n{\"titulo\":\"...\",\"disciplina\":\""+d+"\",\"conteudo\":\""+c+"\",\"questoes\":[...]}\n\nModelos de questão (todas devem ter exp e con):\n"+
+ "- mc: {\"t\":\"mc\",\"en\":\"enunciado ou caso (opcional)\",\"q\":\"pergunta\",\"o\":[\"4 alternativas\"],\"c\":índice da correta começando em 0,\"exp\":\"por que a correta é a correta e as outras não\",\"con\":\"conceito jurídico correto, com base legal, para o aluno estudar\"}\n"+
+ "- vf: {\"t\":\"vf\",\"q\":\"afirmação\",\"c\":true ou false,\"exp\":\"...\",\"con\":\"...\"}\n"+
+ "- lac: {\"t\":\"lac\",\"q\":\"texto com lacunas {1} e {2}\",\"b\":[\"banco de palavras, com 1 ou 2 sobrando\"],\"c\":[índice no banco de cada lacuna],\"exp\":\"...\",\"con\":\"...\"}\n"+
+ "- ass: {\"t\":\"ass\",\"q\":\"comando\",\"a\":[\"itens\"],\"b\":[\"opções\"],\"c\":[índice em b de cada item de a],\"exp\":\"...\",\"con\":\"...\"}\n"+
+ "- dis: {\"t\":\"dis\",\"en\":\"caso (opcional)\",\"q\":\"pergunta\",\"exp\":\"resposta esperada\",\"con\":\"conceito\"}\n"+
+ "\nRegras: conteúdo juridicamente correto e atual; varie a posição da alternativa correta; linguagem clara; cite o fundamento legal quando houver; misture as questões na ordem pedida.";
+ var a=$("pt");a.value=t;a.hidden=false;$("cpd").hidden=false;$("cpd").onclick=function(){a.select();navigator.clipboard.writeText(t).then(function(){$("cpd").textContent="Copiado! Cole no Claude"})};msg("m0","Pedido pronto ("+tot+" questões).",1)};
+function valida(p){if(!p||!Array.isArray(p.questoes)||!p.questoes.length)throw"O pacote não tem questões.";var sc=0;
+ p.questoes.forEach(function(q,i){var n="Questão "+(i+1)+": ";if(!q.q)throw n+"sem pergunta.";if(!q.con)sc++;
+  if(q.t=="mc"){if(!Array.isArray(q.o)||q.o.length<2||!Number.isInteger(q.c)||q.c<0||q.c>=q.o.length)throw n+"alternativas ou gabarito inválidos."}
+  else if(q.t=="vf"){if(typeof q.c!="boolean")throw n+"gabarito verdadeiro/falso inválido."}
+  else if(q.t=="lac"){var b=(q.q.match(/\{\d+\}/g)||[]).length;if(!b||!Array.isArray(q.b)||!Array.isArray(q.c)||q.c.length!=b||q.c.some(function(x){return !Number.isInteger(x)||x<0||x>=q.b.length}))throw n+"lacunas ou gabarito inválidos."}
+  else if(q.t=="ass"){if(!Array.isArray(q.a)||!Array.isArray(q.b)||!Array.isArray(q.c)||q.c.length!=q.a.length||q.c.some(function(x){return !Number.isInteger(x)||x<0||x>=q.b.length}))throw n+"associação ou gabarito inválidos."}
+  else if(q.t!="dis")throw n+"tipo desconhecido."});return sc}
+$("pv").onclick=function(){var r=$("pr");r.innerHTML="";$("lb").hidden=true;var sc;
+ try{PK=JSON.parse($("pk").value);sc=valida(PK)}catch(e){PK=null;msg("m1",typeof e=="string"?e:"O texto colado não é um pacote válido.");return}
+ msg("m1",PK.questoes.length+" questões prontas."+(sc?" Atenção: "+sc+" sem conceito para o aluno estudar.":" Confira e libere."),!sc);r.appendChild(el("p","mu",(PK.titulo||"")+" - "+(PK.disciplina||"")));
+ PK.questoes.forEach(function(q,i){var d=el("div","q");d.appendChild(el("b",0,(i+1)+". ["+q.t.toUpperCase()+"] "+q.q));
+  if(q.t=="mc")q.o.forEach(function(o,j){d.appendChild(el("div","mu",(j==q.c?"✔ ":"   ")+String.fromCharCode(65+j)+") "+o))});
+  if(q.t=="vf")d.appendChild(el("div","mu","✔ "+(q.c?"Verdadeiro":"Falso")));
+  if(q.t=="lac")d.appendChild(el("div","mu","✔ "+q.c.map(function(k){return q.b[k]}).join(" / ")));
+  if(q.t=="ass")q.a.forEach(function(x,k){d.appendChild(el("div","mu","✔ "+x+" → "+q.b[q.c[k]]))});r.appendChild(d)});$("lb").hidden=false};
+$("lb").onclick=function(){var a=PK,tu=$("tu").value.trim(),dt=$("dt").value,hi=$("hi").value,hf=$("hf").value,mq=parseFloat($("mq").value)||0;
+ if(!PK)return;if(!tu||!dt||!hi||!hf||hf<=hi){msg("m1","Informe turma, data, início e um término depois do início.");return}
+ a.turma=tu;a.data=dt;a.inicio=hi;a.fim=hf;a.minq=mq;msg("m1","Liberando...",1);
+ api({acao:"publicar",atividade:a}).then(function(){msg("m1","Atividade liberada! Os alunos já podem abrir o link fixo.",1)}).catch(function(e){msg("m1",String(e))})};
+$("en").onclick=function(){api({acao:"encerrar"}).then(function(){msg("m1b","Atividade encerrada.",1)}).catch(function(e){msg("m1b",String(e))})};
+$("at").onclick=function(){api({acao:"resultados"}).then(function(r){var d=$("rs");d.innerHTML="";
+ d.appendChild(el("p","mu",(r.titulo||"Sem atividade")+(r.turma?" - "+r.turma:"")+" · "+(r.lista||[]).length+" respostas"));
+ var t=el("table");(r.lista||[]).forEach(function(x){var tr=el("tr");[x.nome,x.acertos+"/"+x.total,String(x.nota).replace(".",",")].forEach(function(v){tr.appendChild(el("td",0,v))});t.appendChild(tr)});d.appendChild(t)}).catch(function(e){msg("m2",String(e))})};
+$("rm").onclick=function(){api({acao:"resumo_email"}).then(function(){msg("m2","Resumo enviado para o seu e-mail.",1)}).catch(function(e){msg("m2",String(e))})};
+</script></body></html>
